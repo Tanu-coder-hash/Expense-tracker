@@ -1,0 +1,229 @@
+
+:root {
+    --primary-color: #5d5c61; /* Dark Gray for text/header */
+    --secondary-color: #739dff; /* Bright Blue for buttons */
+    --accent-color: #ff6b6b; /* Red for emphasis/alerts */
+    --success-color: #4CAF50; /* Green for success */
+    --background-light: #f5f5f5;
+    --background-gradient-start: #e0f7fa; /* Light cyan */
+    --background-gradient-end: #fff3e0; /* Light orange */
+    --box-bg: #ffffff;
+    --border-radius: 12px;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Arial', sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, var(--background-gradient-start), var(--background-gradient-end));
+    color: var(--primary-color);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding-top: 50px;
+}
+
+#root {
+    width: 100%;
+    max-width: 1200px;
+    padding: 0 20px;
+}
+
+/* Authentication (Login/Register) Container */
+.auth-container {
+    max-width: 400px;
+    margin: 50px auto;
+    padding: 40px;
+    background-color: var(--box-bg);
+    border-radius: var(--border-radius);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    border-top: 5px solid var(--secondary-color);
+}
+
+.auth-container h2 {
+    color: var(--secondary-color);
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+    color: var(--primary-color);
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="number"],
+input[type="date"],
+select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 16px;
+    transition: border-color 0.3s;
+}
+
+input:focus, select:focus {
+    border-color: var(--secondary-color);
+    outline: none;
+}
+
+/* Header Styles */
+.app-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 0;
+    margin-bottom: 30px;
+    border-bottom: 3px solid var(--secondary-color);
+}
+
+.app-header h1 {
+    color: var(--primary-color);
+}
+
+.nav-link {
+    text-decoration: none;
+    color: var(--primary-color);
+    padding: 8px 15px;
+    border-radius: 6px;
+    transition: background-color 0.3s;
+    font-weight: bold;
+}
+
+.nav-link:hover {
+    background-color: var(--background-light);
+}
+
+/* Button Styles */
+.btn {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    font-size: 18px;
+    font-weight: bold;
+    color: white;
+    background-color: var(--secondary-color);
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.1s;
+}
+
+.btn:hover {
+    background-color: #5d8aff; /* Slightly darker blue */
+    transform: translateY(-1px);
+}
+
+.btn-logout {
+    display: inline-block;
+    width: auto;
+    padding: 10px 20px;
+    background-color: var(--accent-color);
+    margin-left: 20px;
+}
+.btn-logout:hover {
+    background-color: #e55a5a; 
+}
+
+/* Dashboard Layout */
+.dashboard-container {
+    width: 100%;
+}
+
+/* Monthly Summary Box */
+.summary-box {
+    background: var(--secondary-color);
+    color: white;
+    padding: 30px;
+    border-radius: var(--border-radius);
+    text-align: center;
+    margin-bottom: 40px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.summary-box h2 {
+    margin-bottom: 10px;
+    font-size: 1.5rem;
+}
+
+.monthly-total {
+    font-size: 3rem;
+    font-weight: 800;
+    letter-spacing: 2px;
+    color: var(--background-light); /* Light color for contrast */
+}
+
+/* Expense Form Section */
+.expense-form-container {
+    background-color: var(--box-bg);
+    padding: 30px;
+    border-radius: var(--border-radius);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+    margin-bottom: 40px;
+}
+
+.expense-form {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    align-items: end;
+}
+/* Ensure button spans one column in the grid */
+.expense-form .btn {
+    width: 100%;
+    margin-top: 5px; 
+}
+
+
+/* Expense List */
+.expense-list-container {
+    background-color: var(--box-bg);
+    padding: 30px;
+    border-radius: var(--border-radius);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+}
+
+.expense-list {
+    list-style: none;
+    padding: 0;
+}
+
+.expense-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 0;
+    border-bottom: 1px solid #eee;
+    font-size: 1rem;
+}
+
+.expense-item:last-child {
+    border-bottom: none;
+}
+
+.expense-category {
+    font-weight: bold;
+    color: var(--secondary-color);
+    flex-grow: 1;
+    margin: 0 20px;
+}
+
+.expense-cost {
+    font-weight: bold;
+    color: var(--accent-color);
+    font-size: 1.1rem;
+}
